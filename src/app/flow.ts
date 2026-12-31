@@ -81,6 +81,8 @@ export async function faceOff(): Promise<void> {
 function finish(encounter: Encounter, result: DuelResult): void {
   const settlement = systems.settle(encounter, result);
   audio.setTension(0);
+  // A lap of honour is for people with a name.
+  if (result.outcome === 'win' && (encounter.enemy.kind === 'boss' || encounter.enemy.kind === 'legendary')) audio.music('victory-lap');
   swap({ at: 'outcome', settlement });
 }
 /** After the outcome screen: rewards if there are any, otherwise whatever comes next. */
@@ -88,6 +90,8 @@ export function afterOutcome(s: Settlement): void { if (s.drops.length || s.mile
 export function afterRewards(s: Settlement): void {
   if (s.encounter.mode !== 'frontier' && s.encounter.mode !== 'practice') { take(s.step); return; }
   leaveDuel();
+  // A lesson ends at the signpost: from there the road is the player's own.
+  if (s.encounter.mode === 'practice') { home(); return; }
   home({ at: 'map' });
   go({ at: 'territory', id: s.encounter.territory });
 }
