@@ -18,11 +18,11 @@ The lead keeps this list true. Whatever is cut goes in here in the same commit.
 
 ### Combat
 - [ ] **Hits you can see:** a reaction and a death of its own for each body part, and for how he was standing.
-- [ ] **Bleeding out.** Rarely, somebody with a wound that did not kill (stomach, leg) collapses in the next exchange, after the signal and before a shot. Counts as a win. Needs signs beforehand: swaying, blood on the ground, a hand slipping.
+- [ ] **Bleeding out. Enemies only, never the player, and a low chance** (confirmed). Now and then an enemy with a wound that did not kill (stomach, leg) collapses in the next exchange, after the signal and before a shot. Counts as a win. Needs signs beforehand: swaying, blood on the ground, a hand slipping.
 - [ ] **X-ray finishing shots** on some kills: skull, ribs, arm or leg bone, the bullet going in, the bone cracking, then back to him falling. In our ink style. Off with blood 'off', skippable, rare enough to stay special.
 
 ### Legends and the best outlaws
-- [ ] Legends and five-star outlaws show up more often.
+- [ ] **Legends and five-star outlaws show up LESS often than now** (confirmed by the owner). Meeting one should be an event. Look at the chance in `src/systems` and at how stars are given out in the later territories.
 - [ ] **A sixth star** in a colour of its own (red), for legends and the very best.
 - [ ] A legends section of its own on the board.
 - [ ] Legends get outfits worth the trouble, with visible effects (embers, smoke, glint, frost, a moving shadow).
@@ -30,7 +30,7 @@ The lead keeps this list true. Whatever is cut goes in here in the same commit.
 - [ ] **Hunting a legend again costs coins**, so nobody farms the same one.
 
 ### Looks
-- [ ] **Variants for every piece of clothing**, bought with coins: metal (silver to gold), cloth and leather colours, stitching, fur (all black, for instance). The first boss's coat with the fur collar is his example.
+- [ ] **Variants for every piece of clothing**, bought with coins: metal (silver to gold), cloth and leather colours, stitching, fur (all black, for instance). His example is the fur-collared coat of the first boss, the Black Jackal (`coat.jackal-hide`).
 - [ ] **Far more striking gun finishes** for any gun, bought with coins: the shot stays, the look changes completely.
 - These two also answer "money has no use after training" in section 2.
 
