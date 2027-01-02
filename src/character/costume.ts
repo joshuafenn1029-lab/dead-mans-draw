@@ -14,8 +14,8 @@ export const HANDS: readonly HandShape[] = ['loose', 'ready', 'grip', 'fist', 'c
 export const FACE_SHAPES: readonly FaceShape[] = ['calm', 'narrow', 'grit', 'pain', 'shout', 'smirk', 'wide', 'dead'];
 
 type Plain =
-  | 'trunk' | 'collar' | 'armN' | 'armF' | 'legN' | 'legF' | 'footN' | 'footF' | 'hairBack' | 'hairFront' | 'shade' | 'hat' | 'gun'
-  | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'sash' | 'holster' | 'holsterB';
+  | 'neckB' | 'trunk' | 'collar' | 'armN' | 'armF' | 'legN' | 'legF' | 'footN' | 'footF' | 'hairBack' | 'hairFront' | 'shade' | 'hat' | 'gun'
+  | 'skirtB' | 'skirtN' | 'skirtF' | 'tailA' | 'tailB' | 'sash' | 'lock' | 'beard' | 'drop' | 'drapeN' | 'drapeF' | 'holster' | 'holsterB';
 export type RegionId = Plain | `handN.${HandShape}` | `handF.${HandShape}` | `head.${FaceShape}`;
 
 export interface Box { x: number; y: number; w: number; h: number }
@@ -23,7 +23,9 @@ export interface Box { x: number; y: number; w: number; h: number }
 const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   // Pelvis joint at the origin, upright.
   trunk: { x: -40, y: -100, w: 84, h: 122 },
-  // Same space as the trunk, drawn over the jaw: turned-up collars, scarves, fur.
+  // Trunk space, behind the neck: the far half of a collar, the knot of a kerchief.
+  neckB: { x: -40, y: -112, w: 84, h: 62 },
+  // Trunk space, in front of the corner of the jaw and nowhere else: the near half of a standing collar or a scarf.
   collar: { x: -40, y: -112, w: 84, h: 74 },
   // Shoulder at the origin, hanging straight down; the wrist is at y = 69.
   armN: { x: -30, y: -14, w: 58, h: 96 }, armF: { x: -30, y: -14, w: 58, h: 96 },
@@ -40,7 +42,9 @@ const BOXES: Record<Plain | 'handN' | 'handF' | 'head', Box> = {
   skirtB: { x: -62, y: -22, w: 122, h: 124 }, skirtN: { x: -62, y: -22, w: 98, h: 124 }, skirtF: { x: -8, y: -22, w: 66, h: 124 },
   // Loose ends: the root at the origin, hanging straight down.
   tailA: { x: -16, y: -6, w: 32, h: 84 }, tailB: { x: -16, y: -6, w: 32, h: 84 },
-  sash: { x: -16, y: -6, w: 32, h: 76 },
+  sash: { x: -16, y: -6, w: 32, h: 76 }, lock: { x: -14, y: -14, w: 28, h: 56 }, beard: { x: -18, y: -8, w: 36, h: 44 }, drop: { x: -20, y: -8, w: 40, h: 40 },
+  // Shoulder at the origin, like an arm, but cloth: it fans out between the arm and the ground.
+  drapeN: { x: -34, y: -14, w: 68, h: 82 }, drapeF: { x: -34, y: -14, w: 68, h: 82 },
   // Gun space, see guns.ts.
   gun: GUN_BOX,
   // Grip of the holstered revolver at the origin.
@@ -68,7 +72,15 @@ export function skinTone(index: number): Skin {
 export interface Sheet { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; box: Box; scale: number }
 
 /** A chain of cloth, hair or leather that swings. Which region is drawn along it, where it is tied on, and how it behaves. */
-export interface Tail { region: 'tailA' | 'tailB' | 'sash'; bone: 'head' | 'neck' | 'chest' | 'pelvis'; at: { x: number; y: number }; length: number; /** Rest direction: 0 hangs down, positive swings towards his back. */ rest: number; stiff: number; behind: boolean }
+export interface Tail {
+  region: 'tailA' | 'tailB' | 'sash' | 'lock' | 'beard' | 'drop'; bone: 'head' | 'neck' | 'chest' | 'pelvis'; at: { x: number; y: number }; length: number;
+  /** Rest direction: 0 hangs down, positive swings towards his back. */
+  rest: number; stiff: number;
+  /** 'behind' him; on his 'chest', over the coat but under the chin; in 'front' of everything but the arm. */
+  layer: 'behind' | 'chest' | 'front';
+  /** Hangs from the chin, so it drops when he shouts. */
+  jaw?: boolean;
+}
 
 /** What the painters tell the people who hang the pictures. */
 export interface Hanging {
@@ -76,6 +88,8 @@ export interface Hanging {
   hatLine: { back: number; front: number };
   /** Trousers in the boots (the foot goes over the shaft) or over them (the hem goes over the foot). */
   tucked: boolean;
+  /** Hair down his back, head space: it bends below this height. 0: what there is stays with the head. */
+  mane: number;
   /** How far down the coat reaches, trunk space. 0: no skirts. */
   coat: number;
   tails: Tail[];
@@ -87,7 +101,7 @@ export class Costume {
   readonly hair: Tone;
   readonly seed: number;
   readonly sheets = new Map<RegionId, Sheet>();
-  readonly hang: Hanging = { hatLine: { back: -26, front: -29 }, tucked: false, coat: 0, tails: [] };
+  readonly hang: Hanging = { hatLine: { back: -26, front: -29 }, tucked: false, mane: 0, coat: 0, tails: [] };
 
   constructor(readonly who: Appearance, readonly scale: number) {
     this.body = measure(who.body, who.build);

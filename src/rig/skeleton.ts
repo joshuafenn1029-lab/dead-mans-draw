@@ -60,6 +60,8 @@ export interface Pose {
   tilt: number;
   rot: Record<BoneId, number>;
   gun: 'holster' | 'handN' | 'handF' | 'gone';
+  /** 0-1: how far the near foot is turned out. 1 while he stands planted, 0 while that foot steps, kneels or lies. Drawing only. */
+  splay?: number;
   /** Turn of the revolver around the trigger finger, for spinning it. */
   gunSpin: number;
   handN: HandShape;

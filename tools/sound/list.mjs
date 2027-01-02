@@ -74,7 +74,7 @@ cue('laugh', voice.laugh, { loud: -22 });
 /* the moment itself */
 for (const id of Object.keys(moments.signals)) {
   const first = id === 'bell' ? 'core' : 'world';
-  cue(`signal.${id}`, moments.signals[id], { folder: first, loud: { thunder: -12, steam: -14, whistle: -14 }[id] ?? -13, q: 5, tail: 0.5, floor: -50 });
+  cue(`signal.${id}`, moments.signals[id], { folder: first, loud: { thunder: -12, steam: -14, whistle: -14, crow: -17 }[id] ?? -13, q: 5, tail: 0.5, floor: -50 });
   cue(`eve.${id}`, () => moments.eve(id), { folder: first, loud: -31 });
 }
 cue('signal.dirty', moments.dirty, { folder: 'core', loud: -13 });
