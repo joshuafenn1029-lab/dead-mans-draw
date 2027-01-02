@@ -3,7 +3,7 @@
 A gritty, illustrated 2D Western quick-draw game for phones, played in landscape. TypeScript strict, PixiJS 8, Preact 11, Vite 8.
 Read `ARCHITECTURE.md` first, then `design/GAME_DESIGN.md`, then `design/ART_BIBLE.md` if you draw anything.
 
-The repository around this folder holds other projects (`server.py`, Chess Quest on another branch). Never touch anything outside `dead-mans-draw/`.
+This is the game's own repository (`/home/user/dead-mans-draw`). The old folder inside `obsidian-mcp` is only a link to it. People are playing the published version: **a save made by version 1 must always load, with everything in it.** Never rename or remove an id of an item, weapon, finish, outlaw, legend or boss.
 
 ## Ownership (strict)
 
@@ -27,6 +27,10 @@ Write only to files you own. Read anything. If you need a change elsewhere, tell
 - Never install packages. Ask the lead.
 - Scratch files go to `.shots/` (ignored) or your scratch directory, never elsewhere in the tree.
 - Someone else's half-finished file may fail to compile for a minute. Judge your own files: `npx tsc --noEmit | grep -E "^(src/yours|lab/yours)"`.
+
+## Update 1 (from 2 January 2027)
+
+`UPDATE_1.md` is the list; section 1 is the owner's own words and comes first. "Done" means seen in motion, not in a still: film a move as a strip of frames 1/30 s apart and look at it. The lead joins, tests, commits and publishes. Report once, when finished.
 
 ## Commands
 
